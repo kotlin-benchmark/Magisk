@@ -44,7 +44,7 @@ jobs:
         run: printf "version=codeql\n" > config.prop
 
       - name: Build app (assembleDebug)
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
         working-directory: app
 
       - name: Perform CodeQL Analysis
