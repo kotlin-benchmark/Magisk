@@ -41,7 +41,7 @@ jobs:
           build-mode: ${{ matrix.build-mode }}
 
       - name: Create minimal config.prop
-        run: printf "version=codeql\n" > config.prop
+        run: printf "version=codeql\nabiList=arm64-v8a\n" > config.prop
 
       - name: Build app (assembleDebug)
         run: ./gradlew assembleDebug --no-daemon --stacktrace
