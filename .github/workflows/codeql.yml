@@ -40,8 +40,11 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
 
-      - name: Create minimal config.prop
-        run: printf "version=codeql\nabiList=arm64-v8a\n" > config.prop
+      - name: Create minimal config.prop and stub native binaries
+        run: |
+          printf "version=codeql\nabiList=arm64-v8a\n" > config.prop
+          mkdir -p native/out/arm64-v8a
+          touch native/out/arm64-v8a/{magiskboot,magiskinit,magiskpolicy,magisk,libinit-ld.so}
 
       - name: Build app (assembleDebug)
         run: ./gradlew assembleDebug --no-daemon --stacktrace
