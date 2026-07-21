@@ -23,7 +23,7 @@ jobs:
       matrix:
         include:
           - language: java-kotlin
-            build-mode: autobuild
+            build-mode: manual
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -39,6 +39,13 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
+
+      - name: Create minimal config.prop
+        run: printf "version=codeql\n" > config.prop
+
+      - name: Build app (assembleDebug)
+        run: ./gradlew assembleDebug --no-daemon
+        working-directory: app
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
