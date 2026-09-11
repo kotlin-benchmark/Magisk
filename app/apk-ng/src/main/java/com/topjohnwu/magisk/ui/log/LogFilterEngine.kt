@@ -42,7 +42,8 @@ object LogFilterEngine {
      */
     fun matches(spec: FilterSpec, sampleLine: CharSequence): Boolean {
         val compiled = spec.let { Regex(it.pattern) }
-        //CWE-1333 //SINK
+        //CWE-1333
+        //SINK
         return compiled.containsMatchIn(sampleLine)
     }
 }

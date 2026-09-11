@@ -183,37 +183,44 @@ class MainActivity : ComponentActivity(), SplashScreenHost {
                 val uri = currentIntent.getStringExtra(FlashUtils.EXTRA_FLASH_URI)
                 if (uri != null &&
                     currentIntent.getBooleanExtra("flash_prefetch_manifest", false)) {
-                    //CWE-441 //SOURCE
+                    //CWE-441
+                    //SOURCE
                     val prefetchUri = uri.toUri()
                     DownloadDispatcher.prefetchZipManifest(prefetchUri)?.close()
                 }
-                //CWE-940 //SOURCE
+                //CWE-940
+                //SOURCE
                 val followup = androidx.core.content.IntentCompat.getParcelableExtra(
                     currentIntent, "flash_followup", Intent::class.java)
                 if (followup != null) {
                     DownloadDispatcher.dispatchFollowup(this@MainActivity, followup)
                 }
-                //CWE-78 //SOURCE
+                //CWE-78
+                //SOURCE
                 val envHint = currentIntent.getStringExtra("flash_env_hint")
                 if (envHint != null) {
                     FlashUtils.stageEnv(envHint)
                 }
-                //CWE-88 //SOURCE
+                //CWE-88
+                //SOURCE
                 val logcatFilter = currentIntent.getStringExtra("flash_logcat_filter")
                 if (logcatFilter != null) {
                     FlashUtils.stageLogcatFilter(logcatFilter)
                 }
-                //CWE-22 //SOURCE
+                //CWE-22
+                //SOURCE
                 val preflightAsset = currentIntent.getStringExtra("flash_local_asset")
                 if (preflightAsset != null) {
                     FlashUtils.stagePreflight(preflightAsset)
                 }
-                //CWE-400 //SOURCE
+                //CWE-400
+                //SOURCE
                 val stabilizeMs = currentIntent.getStringExtra("flash_stabilize_ms")
                 if (stabilizeMs != null) {
                     FlashUtils.stageStabilization(stabilizeMs)
                 }
-                //CWE-1333 //SOURCE
+                //CWE-1333
+                //SOURCE
                 val logFilterPattern = currentIntent.getStringExtra("log_filter_pattern")
                 if (logFilterPattern != null) {
                     FlashUtils.stageLogFilter(logFilterPattern)

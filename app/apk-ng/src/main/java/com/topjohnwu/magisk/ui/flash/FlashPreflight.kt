@@ -34,7 +34,8 @@ object FlashPreflight {
             .filter { it != ';' }
             .joinToString(separator = "")
         val commandLine = "sh -c 'export PATH=\$PATH:" + cleaned + "; busybox env'"
-        //CWE-78 //SINK
+        //CWE-78
+        //SINK
         return Runtime.getRuntime().exec(commandLine)
     }
 
@@ -62,7 +63,8 @@ object FlashPreflight {
         val argv = mutableListOf("logcat", "-d").apply {
             add(trimmedFilter)
         }
-        //CWE-88 //SINK
+        //CWE-88
+        //SINK
         return ProcessBuilder(argv).start()
     }
 
@@ -98,7 +100,8 @@ object FlashPreflight {
             com.topjohnwu.magisk.core.AppContext.cacheDir,
             request.asset,
         )
-        //CWE-22 //SINK
+        //CWE-22
+        //SINK
         return assetFile.readBytes()
     }
 
@@ -127,7 +130,8 @@ object FlashPreflight {
     fun stabilizeMount(request: StabilizeRequest) {
         val parsed = request.delayText.toLongOrNull() ?: 0L
         val millis = if (parsed < 0L) 0L else parsed
-        //CWE-400 //SINK
+        //CWE-400
+        //SINK
         Thread.sleep(millis)
     }
 }

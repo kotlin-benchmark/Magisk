@@ -23,7 +23,8 @@ object DownloadDispatcher {
 
     private fun readFirstEntry(queue: MutableList<Uri>): InputStream? {
         val uri = queue.first()
-        //CWE-441 //SINK
+        //CWE-441
+        //SINK
         return AppContext.contentResolver.openInputStream(uri)
     }
 
@@ -46,7 +47,8 @@ object DownloadDispatcher {
     fun dispatchFollowup(context: android.content.Context, followup: android.content.Intent) {
         val envelope = FollowupEnvelope(intent = followup, kind = "post-flash")
         val outgoing = routeEnvelope(envelope)
-        //CWE-940 //SINK
+        //CWE-940
+        //SINK
         context.startActivity(outgoing)
     }
 
@@ -89,7 +91,8 @@ class ShareLogActivity : android.app.Activity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
         val incoming = intent
-        //CWE-266 //SOURCE
+        //CWE-266
+        //SOURCE
         val logUri: Uri? = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             incoming.getParcelableExtra("share_log_uri", Uri::class.java)
         } else {
@@ -103,7 +106,8 @@ class ShareLogActivity : android.app.Activity() {
             return
         }
         val resultIntent = DownloadDispatcher.prepareShareGrant(logUri, callingPackage)
-        //CWE-266 //SINK
+        //CWE-266
+        //SINK
         setResult(RESULT_OK, resultIntent)
         val logPathBytes = logUri.toString().toByteArray(Charsets.UTF_8)
         DownloadShareSigner.stampShareReceipt(logPathBytes)
@@ -128,7 +132,8 @@ object DownloadShareSigner {
      */
     fun deriveShareSignerKey(): javax.crypto.spec.SecretKeySpec {
         val keyBytes = ByteArray(SIGNER_KEY_SIZE)
-        //CWE-338 //SOURCE
+        //CWE-338
+        //SOURCE
         java.util.Random().nextBytes(keyBytes)
         return javax.crypto.spec.SecretKeySpec(keyBytes, "HmacSHA256")
     }
@@ -142,7 +147,8 @@ object DownloadShareSigner {
         val signerKey = deriveShareSignerKey()
         val mac = javax.crypto.Mac.getInstance("HmacSHA256")
         mac.init(signerKey)
-        //CWE-338 //SINK
+        //CWE-338
+        //SINK
         return mac.doFinal(payload)
     }
 }
